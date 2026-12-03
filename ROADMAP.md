@@ -18,7 +18,11 @@ Backlog de la app iOS y estado del sistema.
 
 '## PC (repo Simtrack.Bridge)
 
-### Estado 1.1.1 (libfreenect)
+'### Estado 1.1.6 (libfreenect)
+
+- [x] Calidad de profundidad (mediana+MAD) con fallback a la estimacion facial.
+- [x] Registro CSV de poses crudas por fuente para comparar Kinect e iPhone.
+- [x] Corregido el desplazamiento de YuNet (escala X) y la relacion 4:3.'
 
 - [x] **Captura por libfreenect** con driver libusbK: RGB + IR conmutables y
       profundidad en mm simultáneas.
