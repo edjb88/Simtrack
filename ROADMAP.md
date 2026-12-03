@@ -16,7 +16,19 @@ Backlog de la app iOS y estado del sistema.
 - [x] **Auriculares (receptor)**: la pestaña «Auriculares» ya tiene receptor y
       modelo de datos; falta el envío real desde el PC.
 
-## PC (repo Simtrack.Bridge)
+'## PC (repo Simtrack.Bridge)
+
+### Estado 1.1.1 (libfreenect)
+
+- [x] **Captura por libfreenect** con driver libusbK: RGB + IR conmutables y
+      profundidad en mm simultáneas.
+- [x] **Detección híbrida**: YuNet sobre RGB (24-29 fps) y Haar+LBF sobre IR
+      cuando baja la luz (6-8 fps), ambos con ROI de profundidad y filtro de
+      ruido temporal.
+- [x] **Calibración guiada** sin la fase de barrido de motor del SDK.
+- [x] Instalador 1.1.1 con freenect, libusb, YuNet, OpenCV y modelos.
+
+## PC (repo Simtrack.Bridge) - histórico'
 
 Ya no depende solo del iPhone:
 
