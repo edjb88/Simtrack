@@ -1,30 +1,45 @@
 # Simtrack · pendientes
 
-Backlog de la app iOS. Nada de aquí está implementado todavía.
+Backlog de la app iOS y estado del sistema.
 
-## Hecho recientemente
+## Hecho
 
 - [x] **Dashboard superpuesto al tracking**: `TrackingView` ya no se desmonta
-      al cambiar de pestaña (barra de pestañas propia + capas superpuestas),
-      así ARKit sigue enviando la pose con el dashboard abierto.
+      al cambiar de pestaña (barra de pestañas propia + capas superpuestas), así
+      ARKit sigue enviando la pose con el dashboard abierto.
 - [x] **Pantalla del iPhone siempre encendida** mientras la app está en primer
       plano (`isIdleTimerDisabled`), para que iOS no corte ARKit al bloquearse
       el móvil.
+- [x] **Descubrimiento automático del PC** por UDP 4245 (respuesta con IP,
+      puerto de tracking y de SimHub), sin IPs escritas a mano.
+- [x] **Recentrado desde el iPhone** por UDP 4243.
+- [x] **Auriculares (receptor)**: la pestaña «Auriculares» ya tiene receptor y
+      modelo de datos; falta el envío real desde el PC.
 
-## Siguiente build (aparcado hasta la próxima tanda de cambios)
+## PC (repo Simtrack.Bridge)
 
-## Fase 2 · auriculares
+Ya no depende solo del iPhone:
 
-- [ ] Integrar el Sony Head Tracker (IMU) en `Simtrack.Bluetooth`.
-- [ ] Filtro complementario en `PoseFusion`: rotación de la IMU + posición por
-      TrueDepth.
-- [ ] Telemetría real de los auriculares por UDP 4244 (la pestaña
-      «Auriculares» ya tiene el receptor y el modelo de datos).
+- [x] **Kinect v1 por infrarrojos** con la API nativa de `Kinect10.dll`
+      (la DLL 1.8.0.0 instalada no expone `InfraredFrame`): funciona a oscuras,
+      con detector Haar + 68 puntos LBF + `solvePnP`.
+- [x] **Ventana de seguimiento 320x240** (4× menos píxeles) siguiendo la cabeza
+      y **CLAHE** para contraste local.
+- [x] **Reducción del SDK**: la app arranca el puente del Kinect en modo IR
+      (`KinectMode: "ir"`), sin esqueleto.
+- [x] **Entrada de tracker externo** por UDP 4247 (formato OpenTrack).
+- [x] **Instalador Windows** (`dist\SimtrackBridge-1.0.0-beta-Setup.exe`) con la
+      app, el puente, los modelos, OpenCV y el Kinect Runtime oficial opcional.
 
-## Mejoras opcionales
+## Siguiente
 
+- [ ] Subir los FPS del modo IR (objetivo 25-30 Hz): reducir modelo LBF a los
+      6 puntos de `solvePnP` y/o alternar el ajuste de 68 puntos.
+- [ ] Calibración guiada también en modo IR (el barrido de motor ya existe en
+      modo SDK).
+- [ ] Telemetría real de los auriculares (Sony) por UDP 4244.
+- [ ] Fase 2: integración del Sony Head Tracker (IMU) y filtro complementario en
+      `PoseFusion`.
 - [ ] Botón para volver a lanzar el descubrimiento del PC desde ajustes.
 - [ ] Mostrar en la app la IP del PC descubierta (para diagnóstico).
 - [ ] Elegir el puerto de SimHub desde la app si no es el 8888.
-- [ ] Malla facial opcional solo como depuración (ya existe el código del
-      render, hoy sin usar tras el cambio de pestañas superpuestas).
