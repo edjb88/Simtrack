@@ -20,6 +20,10 @@ Backlog de la app iOS y estado del sistema.
 
 '### Estado 1.2.2 (libfreenect)
 
+> Limitaciones del hardware y tareas abiertas del puente: `PROBLEMAS.md` en el
+> repo Simtrack.Bridge (near mode, calibracion, sincronia, intentos descartados).
+
+
 - [x] Calidad de profundidad (mediana+MAD) con fallback a la estimacion facial.
 - [x] Registro CSV de poses crudas por fuente para comparar Kinect e iPhone.
 - [x] Corregido el desplazamiento de YuNet (escala X) y la relacion 4:3.
